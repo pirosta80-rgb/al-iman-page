@@ -134,22 +134,22 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   min-height: 0; /* Cegah kartu meluap */
 }
 
-.waktu-card { /* Kartu kaca gelap transparan: BG terlihat, teks & warna badge tidak tumpang tindih */
-  background: rgba(11, 31, 21, 0.56); /* Kaca gelap cukup pekat untuk kontras, cukup bening untuk BG */
-  backdrop-filter: blur(10px); /* Efek kaca buram */
-  -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
-  border: 1px solid rgba(255, 255, 255, 0.24); /* Kilau pinggir kartu */
+.waktu-card { /* Kartu rawatib lebih transparan agar latar masjid makin terlihat */
+  background: rgba(11, 31, 21, 0.34); /* Lebih bening dari sebelumnya (0.56 -> 0.34) */
+  backdrop-filter: blur(8px); /* Blur lembut agar detail masjid tidak terlalu pecah */
+  -webkit-backdrop-filter: blur(8px); /* Dukungan prefix WebKit */
+  border: 1px solid rgba(255, 255, 255, 0.28); /* Kilau pinggir kaca halus */
   border-radius: 16px; /* Sudut membulat */
   padding: 15px 14px; /* Ruang dalam kartu */
   display: flex; /* Susun isi kartu vertikal */
   flex-direction: column; /* Dari atas ke bawah */
   justify-content: space-between; /* Sebarkan bagian atas, tengah, dan bawah merata */
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34); /* Bayangan memisahkan kartu dari BG */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); /* Bayangan halus */
 }
 
-.waktu-card.is-passed { /* Tanda halus untuk slot yang sudah berlalu */
-  background: rgba(14, 28, 21, 0.46); /* Sedikit lebih bening */
-  border-color: rgba(255, 255, 255, 0.16); /* Pinggir lebih halus */
+.waktu-card.is-passed { /* Slot yang sudah berlalu dibuat sedikit lebih bening lagi */
+  background: rgba(11, 26, 18, 0.25); /* Lebih transparan */
+  border-color: rgba(255, 255, 255, 0.18); /* Pinggir lebih lembut */
 }
 
 .waktu-top { /* Wadah bagian atas kartu (nama waktu + estimasi jam) */
@@ -259,11 +259,11 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   border: 1px solid rgba(252, 165, 165, 0.48); /* Garis batas merah */
 }
 
-.jumat-card { /* Kotak detail Sholat Jum'at Terdekat */
-  background: rgba(11, 31, 21, 0.62); /* Kaca gelap semi-transparan */
-  backdrop-filter: blur(10px); /* Efek kaca buram */
-  -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
-  border: 1px solid rgba(255, 255, 255, 0.24); /* Kilau pinggir kaca */
+.jumat-card { /* Kartu sholat Jum'at lebih transparan agar latar masjid tetap menonjol */
+  background: rgba(11, 31, 21, 0.36); /* Lebih bening (0.62 -> 0.36) */
+  backdrop-filter: blur(8px); /* Efek kaca buram lembut */
+  -webkit-backdrop-filter: blur(8px); /* Dukungan prefix WebKit */
+  border: 1px solid rgba(255, 255, 255, 0.28); /* Kilau pinggir kaca */
   border-radius: 16px; /* Sudut membulat */
   padding: 24px 30px; /* Ruang dalam lega */
   flex: 1; /* Isi sisa tinggi slide */
@@ -271,7 +271,7 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   flex-direction: column; /* Dari atas ke bawah */
   justify-content: center; /* Pusatkan secara vertikal */
   gap: 16px; /* Jarak antar baris */
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34); /* Bayangan halus */
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); /* Bayangan halus */
 }
 
 .jumat-row { /* Satu baris informasi pada kartu Jum'at */
