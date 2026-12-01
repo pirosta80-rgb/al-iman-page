@@ -4,15 +4,15 @@
   padding: 0; /* Hapus padding default */
 }
 
-html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas namun teks tetap aman */
+html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjol & teks tetap jelas */
   height: 100%; /* Tinggi penuh 100% layar */
   width: 100%; /* Lebar penuh 100% layar */
   overflow: hidden; /* Sembunyikan scrollbar di layar TV */
   font-family: "Segoe UI", Roboto, Arial, sans-serif; /* Font jelas untuk keterbacaan jarak jauh */
   background:
-    linear-gradient(180deg, rgba(14, 34, 23, 0.24) 0%, rgba(238, 245, 240, 0.34) 55%, rgba(14, 34, 23, 0.28) 100%),
-    url("img/bg-masjid.jpeg") center center / cover no-repeat; /* Gambar masjid tampil proporsional memenuhi layar */
-  color: #102419; /* Warna teks utama gelap tegas */
+    linear-gradient(180deg, rgba(7, 20, 14, 0.34) 0%, rgba(10, 28, 19, 0.24) 50%, rgba(7, 20, 14, 0.42) 100%),
+    url("img/bg-masjid.jpeg") center center / cover no-repeat; /* Gambar masjid memenuhi layar penuh */
+  color: #f3faf6; /* Warna teks utama terang */
 }
 
 .tv-container { /* Wadah utama pembungkus seluruh layar TV */
@@ -23,23 +23,23 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   gap: 14px; /* Jarak antar bagian */
 }
 
-.tv-header { /* Panel kaca atas yang elegan dan tidak menelan BG */
+.tv-header { /* Panel kaca gelap di bagian atas */
   display: flex; /* Bagi menjadi blok kiri (identitas) dan blok kanan (jam) */
   justify-content: space-between; /* Jauhkan kiri dan kanan */
   align-items: center; /* Sejajarkan tengah vertikal */
-  background: rgba(255, 255, 255, 0.84); /* Putih kaca cukup solid agar judul tajam */
+  background: rgba(11, 31, 21, 0.72); /* Kaca gelap semi-transparan */
   backdrop-filter: blur(12px); /* Efek kaca buram */
   -webkit-backdrop-filter: blur(12px); /* Dukungan prefix WebKit */
-  border: 1.5px solid rgba(255, 255, 255, 0.92); /* Kilau pinggir kaca */
+  border: 1px solid rgba(255, 255, 255, 0.22); /* Kilau tipis pinggir kaca */
   border-radius: 18px; /* Sudut membulat */
   padding: 12px 22px; /* Ruang dalam header */
-  box-shadow: 0 10px 26px rgba(10, 28, 18, 0.14); /* Bayangan lembut */
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32); /* Bayangan dalam */
 }
 
 .tv-subtitle { /* Subjudul nama dan lokasi masjid */
   font-size: 0.88rem; /* Ukuran kecil namun jelas */
   letter-spacing: 1.3px; /* Spasi antar huruf */
-  color: #145334; /* Hijau masjid tua agar kontras */
+  color: #9be0b9; /* Hijau mint terang agar kontras di latar gelap */
   font-weight: 700; /* Tebal */
 }
 
@@ -47,17 +47,17 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   font-size: 1.75rem; /* Ukuran besar untuk jarak jauh */
   font-weight: 800; /* Sangat tebal */
   margin-top: 3px; /* Jarak tipis dari subjudul */
-  color: #0e2217; /* Hijau sangat gelap */
+  color: #ffffff; /* Putih bersih */
 }
 
 .tv-clock-box { /* Kotak jam digital di kanan atas */
   text-align: right; /* Ratakan teks ke kanan */
-  background: linear-gradient(145deg, rgba(20, 83, 52, 0.96), rgba(13, 58, 36, 0.96)); /* Hijau masjid pekat */
-  border: 1px solid rgba(255, 255, 255, 0.28); /* Garis tepi halus */
+  background: linear-gradient(145deg, rgba(22, 92, 58, 0.92), rgba(12, 54, 34, 0.94)); /* Hijau masjid pekat */
+  border: 1px solid rgba(255, 255, 255, 0.25); /* Garis tepi halus */
   padding: 10px 20px; /* Ruang dalam kotak jam */
   border-radius: 14px; /* Sudut membulat */
   color: #ffffff; /* Teks putih */
-  box-shadow: 0 6px 16px rgba(10, 28, 18, 0.18); /* Bayangan halus */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); /* Bayangan halus */
 }
 
 .tv-jam { /* Angka jam berjalan HH:MM:SS */
@@ -70,7 +70,7 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 
 .tv-tanggal { /* Hari dan tanggal lengkap di bawah jam */
   font-size: 0.95rem; /* Ukuran sedang */
-  color: #e8f5ee; /* Putih kehijauan */
+  color: #e6f5ec; /* Putih kehijauan */
   margin-top: 4px; /* Jarak dari angka jam */
 }
 
@@ -80,16 +80,16 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   min-height: 0; /* Cegah overflow flex */
 }
 
-.tv-slide { /* Panel slide dibuat sangat ringan agar BG masjid di belakang tetap hidup */
+.tv-slide { /* Panel slide dibuat sangat bening agar foto masjid tetap kelihatan luas */
   display: none; /* Sembunyikan slide yang tidak aktif */
   flex-direction: column; /* Susun header slide dan konten secara vertikal */
   width: 100%; /* Lebar penuh */
   height: 100%; /* Tinggi penuh */
-  background: rgba(255, 255, 255, 0.16); /* Sangat bening supaya BG tidak tertutup blok putih besar */
-  border: 1.5px solid rgba(255, 255, 255, 0.55); /* Bingkai kaca tipis */
+  background: rgba(9, 25, 17, 0.22); /* Sangat transparan agar foto masjid menonjol */
+  border: 1px solid rgba(255, 255, 255, 0.18); /* Bingkai halus */
   border-radius: 20px; /* Sudut membulat */
   padding: 16px 20px; /* Ruang dalam slide */
-  box-shadow: 0 10px 28px rgba(10, 28, 18, 0.16); /* Bayangan halus */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); /* Bayangan lembut */
 }
 
 .tv-slide.is-active { /* Tampilkan slide yang sedang aktif */
@@ -100,10 +100,10 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   display: flex; /* Judul di kiri, badge di kanan */
   justify-content: space-between; /* Pisahkan ke kiri dan kanan */
   align-items: center; /* Sejajarkan tengah vertikal */
-  background: rgba(255, 255, 255, 0.82); /* Baris judul jernih berkontras tinggi */
+  background: rgba(11, 31, 21, 0.72); /* Kaca gelap cukup solid agar judul tajam */
   backdrop-filter: blur(10px); /* Efek kaca buram */
   -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
-  border: 1px solid rgba(255, 255, 255, 0.9); /* Garis tepi halus */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Garis tepi halus */
   border-radius: 14px; /* Sudut membulat */
   padding: 10px 18px; /* Ruang dalam header slide */
   margin-bottom: 14px; /* Jarak ke grid kartu */
@@ -112,44 +112,44 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 .slide-header h2 { /* Judul besar slide */
   font-size: 1.5rem; /* Ukuran besar untuk layar TV */
   font-weight: 800; /* Tebal */
-  color: #145334; /* Hijau tua tegas */
+  color: #a7f3c6; /* Hijau terang berkontras tinggi */
 }
 
 .tv-badge { /* Badge kapsul penanda tanggal */
-  background: rgba(20, 83, 52, 0.12); /* Hijau lembut */
-  color: #12482d; /* Teks hijau gelap */
+  background: rgba(167, 243, 198, 0.16); /* Hijau kaca lembut */
+  color: #e7fbf0; /* Teks terang */
   font-size: 1rem; /* Ukuran jelas */
   font-weight: 700; /* Tebal */
   padding: 6px 16px; /* Ukuran pil badge */
   border-radius: 999px; /* Bentuk kapsul */
-  border: 1px solid rgba(20, 83, 52, 0.28); /* Garis batas halus */
+  border: 1px solid rgba(167, 243, 198, 0.38); /* Garis batas halus */
 }
 
-.rawatib-grid { /* Grid 5 kolom dengan celah lebih lega agar BG terlihat di sela-sela kartu */
+.rawatib-grid { /* Grid 5 kolom untuk Subuh, Dzuhur, Ashar, Maghrib, Isya */
   display: grid; /* Gunakan CSS Grid */
   grid-template-columns: repeat(5, minmax(0, 1fr)); /* 5 kolom sama lebar */
-  gap: 18px; /* Celah antar kartu diperlebar agar BG masjid lebih kelihatan */
-  padding: 4px 6px; /* Ruang napas di pinggir grid */
+  gap: 18px; /* Celah antar kartu agar foto masjid terlihat di sela-selanya */
+  padding: 2px 4px; /* Ruang napas di pinggir grid */
   flex: 1; /* Isi sisa tinggi slide */
   min-height: 0; /* Cegah kartu meluap */
 }
 
-.waktu-card { /* Kartu kaca semi-transparan: BG terlihat, teks tetap tegas & tidak tumpang tindih */
-  background: rgba(255, 255, 255, 0.72); /* Semi-transparan agar BG masjid tetap menembus */
-  backdrop-filter: blur(8px); /* Efek kaca buram lembut */
-  -webkit-backdrop-filter: blur(8px); /* Dukungan prefix WebKit */
-  border: 1.5px solid rgba(255, 255, 255, 0.9); /* Kilau pinggir kartu */
+.waktu-card { /* Kartu kaca gelap transparan: BG terlihat, teks & warna badge tidak tumpang tindih */
+  background: rgba(11, 31, 21, 0.56); /* Kaca gelap cukup pekat untuk kontras, cukup bening untuk BG */
+  backdrop-filter: blur(10px); /* Efek kaca buram */
+  -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
+  border: 1px solid rgba(255, 255, 255, 0.24); /* Kilau pinggir kartu */
   border-radius: 16px; /* Sudut membulat */
   padding: 15px 14px; /* Ruang dalam kartu */
   display: flex; /* Susun isi kartu vertikal */
   flex-direction: column; /* Dari atas ke bawah */
   justify-content: space-between; /* Sebarkan bagian atas, tengah, dan bawah merata */
-  box-shadow: 0 8px 22px rgba(10, 28, 18, 0.18); /* Bayangan memisahkan kartu dari BG */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34); /* Bayangan memisahkan kartu dari BG */
 }
 
-.waktu-card.is-passed { /* Tanda halus untuk slot yang sudah berlalu tanpa menabrak warna badge */
-  background: rgba(255, 252, 252, 0.78); /* Sedikit lebih bening */
-  border-color: rgba(255, 255, 255, 0.88); /* Tetap bersih */
+.waktu-card.is-passed { /* Tanda halus untuk slot yang sudah berlalu */
+  background: rgba(14, 28, 21, 0.46); /* Sedikit lebih bening */
+  border-color: rgba(255, 255, 255, 0.16); /* Pinggir lebih halus */
 }
 
 .waktu-top { /* Wadah bagian atas kartu (nama waktu + estimasi jam) */
@@ -162,19 +162,20 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   font-size: 1.25rem; /* Ukuran besar */
   font-weight: 800; /* Tebal */
   color: #ffffff; /* Teks putih */
-  background: linear-gradient(135deg, #1b6b43, #145334); /* Gradasi hijau masjid */
+  background: linear-gradient(135deg, #1e784c, #145334); /* Gradasi hijau masjid */
   text-align: center; /* Pusatkan teks */
   padding: 8px 10px; /* Ruang dalam label waktu */
   border-radius: 11px; /* Sudut membulat */
-  box-shadow: 0 3px 10px rgba(20, 83, 52, 0.22); /* Bayangan lembut */
+  border: 1px solid rgba(255, 255, 255, 0.18); /* Garis halus */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Bayangan lembut */
 }
 
 .waktu-estimasi { /* Baris estimasi jam masuk waktu sholat */
   text-align: center; /* Pusatkan teks estimasi */
   font-size: 0.92rem; /* Ukuran jelas terbaca */
   font-weight: 700; /* Tebal */
-  color: #244734; /* Hijau gelap lembut */
-  background: rgba(20, 83, 52, 0.08); /* Latar tipis */
+  color: #e8f5ee; /* Terang lembut */
+  background: rgba(255, 255, 255, 0.08); /* Latar tipis */
   padding: 5px 10px; /* Ruang dalam pil estimasi */
   border-radius: 8px; /* Sudut membulat */
 }
@@ -196,7 +197,7 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 
 .petugas-divider { /* Garis pemisah tipis antara bagian Imam dan Muadzin */
   height: 1px; /* Ketebalan garis */
-  background: rgba(20, 83, 52, 0.14); /* Warna hijau sangat lembut */
+  background: rgba(255, 255, 255, 0.16); /* Garis kaca lembut */
   width: 100%; /* Lebar penuh */
 }
 
@@ -204,20 +205,21 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   font-size: 0.82rem; /* Ukuran jelas */
   text-transform: uppercase; /* Huruf kapital */
   letter-spacing: 1.1px; /* Spasi antar huruf */
-  color: #466855; /* Hijau keabu-abuan */
+  color: #9edbb8; /* Hijau keabu-abuan terang */
   font-weight: 700; /* Tebal */
 }
 
 .petugas-nama { /* Nama Imam atau Muadzin */
   font-size: 1.28rem; /* Ukuran besar agar nyaman dibaca dari jarak jauh */
   font-weight: 700; /* Tebal */
-  color: #0e2217; /* Gelap tegas */
+  color: #ffffff; /* Putih terang */
   line-height: 1.25; /* Jarak antar baris nyaman */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); /* Bayangan halus agar tetap jelas di atas foto */
 }
 
 .waktu-footer { /* Bagian bawah kartu berisi keterangan singkat & badge status */
   padding-top: 10px; /* Jarak dari blok tengah */
-  border-top: 1px dashed rgba(20, 83, 52, 0.22); /* Garis pemisah putus-putus lembut */
+  border-top: 1px dashed rgba(255, 255, 255, 0.24); /* Garis pemisah putus-putus lembut */
   display: flex; /* Susun catatan dan badge secara vertikal */
   flex-direction: column; /* Dari atas ke bawah */
   align-items: center; /* Pusatkan horizontal */
@@ -226,7 +228,7 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 
 .waktu-catatan { /* Keterangan singkat sholat berjamaah */
   font-size: 0.85rem; /* Ukuran pendukung */
-  color: #486354; /* Abu-hijau lembut */
+  color: #d4e8dc; /* Terang lembut */
   font-weight: 600; /* Semi-bold */
   text-align: center; /* Ratakan tengah */
 }
@@ -240,28 +242,28 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 }
 
 .status-upcoming { /* Badge hijau untuk waktu sholat yang akan datang */
-  color: #145334; /* Teks hijau tua */
-  background: rgba(220, 252, 231, 0.92); /* Latar hijau lembut */
-  border: 1px solid rgba(20, 83, 52, 0.35); /* Garis batas hijau */
+  color: #bbf7d0; /* Teks hijau terang */
+  background: rgba(20, 83, 52, 0.78); /* Latar hijau kaca pekat */
+  border: 1px solid rgba(134, 239, 172, 0.45); /* Garis batas hijau */
 }
 
-.status-active { /* Badge kuning/amber untuk waktu sholat yang mendekati atau sedang berjalan */
-  color: #92400e; /* Teks cokelat keemasan gelap */
-  background: rgba(254, 243, 199, 0.92); /* Latar kuning hangat */
-  border: 1px solid rgba(217, 119, 6, 0.45); /* Garis batas amber */
+.status-active { /* Badge amber untuk waktu sholat yang mendekati atau sedang berjalan */
+  color: #fde68a; /* Teks kuning emas terang */
+  background: rgba(120, 53, 15, 0.82); /* Latar amber gelap */
+  border: 1px solid rgba(252, 211, 77, 0.5); /* Garis batas amber */
 }
 
-.status-passed { /* Badge merah tegas untuk waktu sholat yang telah berlalu */
-  color: #b91c1c; /* Teks merah tegas */
-  background: rgba(254, 226, 226, 0.94); /* Latar merah muda bersih */
-  border: 1px solid rgba(220, 38, 38, 0.45); /* Garis batas merah */
+.status-passed { /* Badge merah untuk waktu sholat yang telah berlalu */
+  color: #fecaca; /* Teks merah muda terang */
+  background: rgba(127, 29, 29, 0.82); /* Latar merah gelap */
+  border: 1px solid rgba(252, 165, 165, 0.48); /* Garis batas merah */
 }
 
 .jumat-card { /* Kotak detail Sholat Jum'at Terdekat */
-  background: rgba(255, 255, 255, 0.84); /* Putih kaca cukup solid agar mudah dibaca */
-  backdrop-filter: blur(12px); /* Efek kaca buram */
-  -webkit-backdrop-filter: blur(12px); /* Dukungan prefix WebKit */
-  border: 1.5px solid rgba(255, 255, 255, 0.95); /* Kilau pinggir kaca */
+  background: rgba(11, 31, 21, 0.62); /* Kaca gelap semi-transparan */
+  backdrop-filter: blur(10px); /* Efek kaca buram */
+  -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
+  border: 1px solid rgba(255, 255, 255, 0.24); /* Kilau pinggir kaca */
   border-radius: 16px; /* Sudut membulat */
   padding: 24px 30px; /* Ruang dalam lega */
   flex: 1; /* Isi sisa tinggi slide */
@@ -269,14 +271,14 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   flex-direction: column; /* Dari atas ke bawah */
   justify-content: center; /* Pusatkan secara vertikal */
   gap: 16px; /* Jarak antar baris */
-  box-shadow: 0 8px 22px rgba(10, 28, 18, 0.14); /* Bayangan halus */
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34); /* Bayangan halus */
 }
 
 .jumat-row { /* Satu baris informasi pada kartu Jum'at */
   display: flex; /* Label di kiri, nilai di kanan */
   align-items: baseline; /* Sejajarkan garis dasar teks */
   gap: 20px; /* Jarak label ke nilai */
-  border-bottom: 1px solid rgba(20, 83, 52, 0.14); /* Garis pemisah lembut */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14); /* Garis pemisah lembut */
   padding-bottom: 12px; /* Jarak bawah sebelum garis */
 }
 
@@ -288,7 +290,7 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 .jumat-label { /* Label kiri */
   width: 180px; /* Lebar tetap agar kolom nilai lurus ke bawah */
   font-size: 1.2rem; /* Ukuran jelas */
-  color: #145334; /* Hijau masjid */
+  color: #9be0b9; /* Hijau terang */
   font-weight: 700; /* Tebal */
   flex-shrink: 0; /* Cegah label menyempit */
 }
@@ -296,13 +298,13 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
 .jumat-value { /* Nilai nama Khatib, Imam, Muadzin, atau Catatan */
   font-size: 1.6rem; /* Besar dan jelas dari jarak jauh */
   font-weight: 700; /* Tebal */
-  color: #0e2217; /* Gelap tegas */
+  color: #ffffff; /* Putih terang */
 }
 
 .tv-loading { /* Teks status saat memuat data atau terjadi error */
   font-size: 1.2rem; /* Ukuran cukup besar */
-  color: #0e2217; /* Gelap tegas */
-  background: rgba(255, 255, 255, 0.85); /* Latar bersih */
+  color: #ffffff; /* Putih terang */
+  background: rgba(11, 31, 21, 0.78); /* Kaca gelap */
   padding: 16px 24px; /* Ruang dalam */
   border-radius: 14px; /* Sudut membulat */
   margin: auto; /* Pusatkan di tengah */
@@ -315,12 +317,12 @@ html, body { /* Latar gambar masjid dengan lapisan tipis agar BG terlihat jelas 
   align-items: center; /* Sejajarkan tengah vertikal */
   font-size: 0.9rem; /* Ukuran kecil agar tidak mengganggu area utama */
   font-weight: 600; /* Semi-bold agar terbaca jelas */
-  color: #0e2217; /* Gelap tegas */
-  background: rgba(255, 255, 255, 0.82); /* Kaca terang berkontras aman */
+  color: #e8f5ee; /* Terang lembut */
+  background: rgba(11, 31, 21, 0.72); /* Kaca gelap */
   backdrop-filter: blur(10px); /* Blur ringan */
   -webkit-backdrop-filter: blur(10px); /* Dukungan prefix WebKit */
-  border: 1.5px solid rgba(255, 255, 255, 0.92); /* Kilau pinggir */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Kilau pinggir */
   border-radius: 12px; /* Sudut membulat */
   padding: 8px 16px; /* Ruang dalam footer */
-  box-shadow: 0 6px 18px rgba(10, 28, 18, 0.12); /* Bayangan halus */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); /* Bayangan halus */
 }
