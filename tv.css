@@ -4,16 +4,15 @@
   padding: 0; /* Hapus padding default */
 }
 
-html, body { /* Atur dasar layar penuh tanpa scroll dengan latar gradasi lembut agar efek kaca terlihat */
+html, body { /* Latar gambar masjid dengan lapisan lembut agar efek kaca & teks tetap terbaca jelas */
   height: 100%; /* Tinggi penuh 100% layar */
   width: 100%; /* Lebar penuh 100% layar */
   overflow: hidden; /* Sembunyikan scrollbar di layar TV */
   font-family: "Segoe UI", Roboto, Arial, sans-serif; /* Font jelas untuk keterbacaan jarak jauh */
-  background: radial-gradient(circle at 15% 15%, #c8ead6 0%, transparent 45%),
-              radial-gradient(circle at 85% 20%, #d7ece2 0%, transparent 45%),
-              radial-gradient(circle at 50% 90%, #bce0cb 0%, transparent 50%),
-              #eef5f0; /* Latar belakang gradasi lembut supaya efek frosted glass punya kedalaman */
-  color: #102419; /* Warna teks utama gelap tegas agar kontras tetap tinggi */
+  background:
+    linear-gradient(135deg, rgba(238, 245, 240, 0.72), rgba(200, 234, 214, 0.68)),
+    url("img/bg-masjid.jpeg") center center / cover no-repeat; /* Gambar masjid memenuhi layar penuh tanpa terpotong aneh */
+  color: #102419; /* Warna teks utama gelap tegas */
 }
 
 .tv-container { /* Wadah utama pembungkus seluruh layar TV */
