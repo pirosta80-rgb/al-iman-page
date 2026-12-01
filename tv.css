@@ -1,4 +1,4 @@
-* { /* Samakan box-sizing dan reset margin serta padding bawaan browser */
+*, *::before, *::after { /* Samakan box-sizing dan reset margin serta padding bawaan browser */
   box-sizing: border-box; /* Hitung padding dan border di dalam lebar/tinggi elemen */
   margin: 0; /* Hapus margin default */
   padding: 0; /* Hapus padding default */
@@ -135,7 +135,7 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
 }
 
 .waktu-card { /* Kartu rawatib lebih transparan agar latar masjid makin terlihat */
-  background: rgba(11, 31, 21, 0.34); /* Lebih bening dari sebelumnya (0.56 -> 0.34) */
+  background: rgba(11, 31, 21, 0.34); /* Lebih bening untuk transparansi kaca */
   backdrop-filter: blur(8px); /* Blur lembut agar detail masjid tidak terlalu pecah */
   -webkit-backdrop-filter: blur(8px); /* Dukungan prefix WebKit */
   border: 1px solid rgba(255, 255, 255, 0.28); /* Kilau pinggir kaca halus */
@@ -259,8 +259,8 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   border: 1px solid rgba(252, 165, 165, 0.48); /* Garis batas merah */
 }
 
-.jumat-card { /* Kartu sholat Jum'at lebih transparan agar latar masjid tetap menonjol */
-  background: rgba(11, 31, 21, 0.36); /* Lebih bening (0.62 -> 0.36) */
+.jumat-card { /* Kotak detail Sholat Jum'at lebih transparan agar latar masjid tetap menonjol */
+  background: rgba(11, 31, 21, 0.36); /* Lebih bening untuk transparansi kaca */
   backdrop-filter: blur(8px); /* Efek kaca buram lembut */
   -webkit-backdrop-filter: blur(8px); /* Dukungan prefix WebKit */
   border: 1px solid rgba(255, 255, 255, 0.28); /* Kilau pinggir kaca */
@@ -332,6 +332,8 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   html, body {
     height: auto;
     min-height: 100%;
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
     overflow-y: auto;
   }
@@ -339,6 +341,7 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   .tv-container {
     height: auto;
     min-height: 100vh;
+    width: 100%;
     padding: 12px;
     gap: 12px;
   }
@@ -367,8 +370,16 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
     font-size: 1.45rem;
   }
 
-  .tv-slide {
+  .tv-main {
+    display: block;
+    flex: none;
+    width: 100%;
+  }
+
+  .tv-slide.is-active {
+    display: flex;
     height: auto;
+    min-height: 0;
     padding: 12px;
   }
 
@@ -383,11 +394,14 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   }
 
   .rawatib-grid {
-    grid-template-columns: 1fr;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+    flex: none;
   }
 
   .waktu-card {
+    min-width: 0;
     gap: 10px;
   }
 
@@ -396,6 +410,7 @@ html, body { /* Latar gambar masjid dengan gradasi gelap halus agar foto menonjo
   }
 
   .jumat-card {
+    flex: none;
     padding: 16px;
     gap: 12px;
   }
