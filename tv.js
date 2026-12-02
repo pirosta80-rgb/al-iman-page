@@ -1,12 +1,12 @@
 const INTERVAL_SLIDE_MS = 15000; // Durasi tiap slide tampil sebelum berganti otomatis (15 detik)
 const INTERVAL_RELOAD_MS = 900000; // Interval refresh ulang data CSV di latar belakang (15 menit)
 
-const PRAYER_META = { // Data acuan estimasi waktu (WIB) dan keterangan singkat tiap waktu sholat
-  SUBUH: { minutes: 4 * 60 + 35, jamEstimasi: "± 04.35 WIB", info: "Sholat Subuh Berjamaah" }, // Acuan Subuh
-  DZUHUR: { minutes: 11 * 60 + 55, jamEstimasi: "± 11.55 WIB", info: "Sholat Dzuhur Berjamaah" }, // Acuan Dzuhur
-  ASHAR: { minutes: 15 * 60 + 15, jamEstimasi: "± 15.15 WIB", info: "Sholat Ashar Berjamaah" }, // Acuan Ashar
-  MAGHRIB: { minutes: 18 * 60 + 5, jamEstimasi: "± 18.05 WIB", info: "Sholat Maghrib Berjamaah" }, // Acuan Maghrib
-  ISYA: { minutes: 19 * 60 + 20, jamEstimasi: "± 19.20 WIB", info: "Sholat Isya Berjamaah" }, // Acuan Isya
+const PRAYER_META = { // Data acuan estimasi waktu (WIB) dan keterangan singkat tiap waktu sholat (cadangan/fallback)
+  SUBUH: { minutes: 4 * 60 + 5, jamEstimasi: "04.05 WIB", info: "Sholat Subuh Berjamaah" }, // Acuan Subuh
+  DZUHUR: { minutes: 11 * 60 + 45, jamEstimasi: "11.45 WIB", info: "Sholat Dzuhur Berjamaah" }, // Acuan Dzuhur
+  ASHAR: { minutes: 15 * 60 + 10, jamEstimasi: "15.10 WIB", info: "Sholat Ashar Berjamaah" }, // Acuan Ashar
+  MAGHRIB: { minutes: 17 * 60 + 55, jamEstimasi: "17.55 WIB", info: "Sholat Maghrib Berjamaah" }, // Acuan Maghrib
+  ISYA: { minutes: 19 * 60 + 8, jamEstimasi: "19.08 WIB", info: "Sholat Isya Berjamaah" }, // Acuan Isya
 };
 
 const elJam = document.getElementById("tv-jam"); // Elemen jam digital real-time
@@ -42,6 +42,36 @@ function getTodayISO() { // Mengambil tanggal lokal hari ini dalam format YYYY-M
   const month = padZero(now.getMonth() + 1); // Bulan 01-12
   const day = padZero(now.getDate()); // Tanggal 01-31
   return `${year}-${month}-${day}`; // Hasil YYYY-MM-DD
+}
+
+function applyPrayerTimeFromCSV(prayerKey, timeStr) { // Memperbarui minutes dan jamEstimasi di PRAYER_META dari string "HH:MM"
+  if (!PRAYER_META[prayerKey] || !timeStr) return; // Lewati jika kunci atau nilai jam kosong
+  const match = String(timeStr).trim().match(/^(\d{1,2})[:.](\d{2})$/); // Dukung pemisah ":" atau "."
+  if (!match) return; // Abaikan jika format jam tidak valid
+
+  const hh = Number(match[1]); // Jam (0-23)
+  const mm = Number(match[2]); // Menit (0-59)
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return; // Validasi rentang waktu
+
+  PRAYER_META[prayerKey].minutes = hh * 60 + mm; // Perbarui total menit sejak tengah malam
+  PRAYER_META[prayerKey].jamEstimasi = `${padZero(hh)}.${padZero(mm)} WIB`; // Perbarui teks jam tampil
+}
+
+function syncPrayerMetaWithRows(timeRows) { // Mencocokkan baris tanggal hari ini atau "default" ke PRAYER_META
+  if (!Array.isArray(timeRows) || !timeRows.length) return; // Tidak ada baris waktu sholat
+
+  const todayISO = getTodayISO(); // Tanggal hari ini (YYYY-MM-DD)
+  const targetRow =
+    timeRows.find((r) => String(r.tanggal || "").trim() === todayISO) ||
+    timeRows.find((r) => String(r.tanggal || "").trim().toLowerCase() === "default"); // Fallback ke baris default
+
+  if (!targetRow) return; // Tidak ditemukan baris yang cocok
+
+  applyPrayerTimeFromCSV("SUBUH", targetRow.subuh); // Update Subuh
+  applyPrayerTimeFromCSV("DZUHUR", targetRow.dzuhur); // Update Dzuhur
+  applyPrayerTimeFromCSV("ASHAR", targetRow.ashar); // Update Ashar
+  applyPrayerTimeFromCSV("MAGHRIB", targetRow.maghrib); // Update Maghrib
+  applyPrayerTimeFromCSV("ISYA", targetRow.isya); // Update Isya
 }
 
 function getPrayerStatusInfo(prayerName, nowMinutes, isToday) { // Mengembalikan teks status & kelas warna badge
@@ -120,7 +150,7 @@ function parseCSV(csvText) { // Mengubah teks CSV menjadi array of object berdas
     return result; // Kembalikan array kolom
   };
 
-  const headers = splitRow(lines[0]).map((h) => h.replace(/^\uFEFF/, "").trim()); // Ambil header baris 1 dan bersihkan BOM
+  const headers = splitRow(lines[0]).map((h) => h.replace(/^\uFEFF/, "").trim().toLowerCase()); // Ambil header baris 1, bersihkan BOM & samakan huruf kecil
   const rows = []; // Penampung baris data
 
   for (let i = 1; i < lines.length; i++) { // Proses mulai baris ke-2
@@ -265,8 +295,19 @@ function switchSlide() { // Mengganti slide aktif secara bergantian antara Rawat
   }
 }
 
-async function loadSchedules() { // Memuat dan merender kedua file CSV
-  try { // Coba ambil kedua CSV secara paralel
+async function loadSchedules() { // Memuat dan merender ketiga file CSV
+  let waktuSholatLoaded = false; // Penanda apakah jadwal-waktu-sholat.csv berhasil dimuat
+
+  try { // Coba muat jadwal-waktu-sholat.csv terlebih dahulu agar PRAYER_META terbarui sebelum render Rawatib
+    const waktuSholatText = await fetchCSV("jadwal-waktu-sholat.csv"); // Baca CSV jam waktu sholat
+    const waktuSholatRows = parseCSV(waktuSholatText); // Parse CSV jam waktu sholat
+    syncPrayerMetaWithRows(waktuSholatRows); // Perbarui PRAYER_META sesuai tanggal hari ini / default
+    waktuSholatLoaded = true; // Tandai berhasil dimuat
+  } catch (err) { // Jika jadwal-waktu-sholat.csv belum ada atau gagal diakses, tetap pakai PRAYER_META bawaan
+    console.warn("Memakai acuan PRAYER_META bawaan:", err.message); // Log peringatan non-fatal
+  }
+
+  try { // Coba ambil jadwal-rawatib.csv dan jadwal-jumat.csv secara paralel
     const [rawatibText, jumatText] = await Promise.all([ // Fetch paralel
       fetchCSV("jadwal-rawatib.csv"), // Baca CSV Rawatib
       fetchCSV("jadwal-jumat.csv"), // Baca CSV Jum'at
@@ -277,12 +318,15 @@ async function loadSchedules() { // Memuat dan merender kedua file CSV
 
     cachedRawatibRows = rawatibRows; // Simpan cache data Rawatib di memori
 
-    renderRawatib(rawatibRows); // Tampilkan jadwal Rawatib
+    renderRawatib(rawatibRows); // Tampilkan jadwal Rawatib dengan jam acuan terbaru
     renderJumat(jumatRows); // Tampilkan jadwal Jum'at terdekat
 
     const now = new Date(); // Waktu sinkronisasi terakhir
     if (elSyncInfo) { // Perbarui informasi sinkronisasi di footer
-      elSyncInfo.textContent = `Sumber: jadwal-rawatib.csv & jadwal-jumat.csv • Update: ${padZero(now.getHours())}:${padZero(now.getMinutes())}:${padZero(now.getSeconds())}`; // Tampilkan jam update
+      const sumberInfo = waktuSholatLoaded
+        ? "jadwal-rawatib.csv, jadwal-jumat.csv & jadwal-waktu-sholat.csv"
+        : "jadwal-rawatib.csv & jadwal-jumat.csv"; // Sesuaikan label sumber jika CSV waktu sholat memakai fallback
+      elSyncInfo.textContent = `Sumber: ${sumberInfo} • Update: ${padZero(now.getHours())}:${padZero(now.getMinutes())}:${padZero(now.getSeconds())}`; // Tampilkan jam update
     }
   } catch (err) { // Tangani error jika file tidak ditemukan atau gagal diakses
     console.error(err); // Cetak error ke Console browser
