@@ -32,6 +32,18 @@ const slides = [ // Daftar slide yang dirotasikan secara bergantian
 let activeSlideIndex = 0; // Indeks slide yang sedang aktif (0 = Rawatib, 1 = Jum'at)
 let cachedRawatibRows = []; // Menyimpan data Rawatib terakhir agar status waktu sholat tetap aktual
 
+// ============================================================================
+// >>> [FITUR SALDO KAS - ROTASI KE saldo.html] MULAI <<<
+// Konfigurasi khusus perpindahan dari tv.html ke halaman terpisah saldo.html
+// ============================================================================
+const SALDO_PAGE_URL = "./saldo.html"; // Nama file halaman HTML khusus saldo kas
+const SALDO_ROTATE_AFTER_JUMAT = true; // true = pindah ke saldo.html setelah slide Jum'at tampil sekali
+const SALDO_ROTATE_DELAY_MS = 15000; // Waktu tunggu (ms) sebelum pindah ke saldo.html (15 detik)
+let saldoRedirectTimer = null; // Penampung timer redirect agar tidak menumpuk
+// ============================================================================
+// >>> [FITUR SALDO KAS - ROTASI KE saldo.html] KONFIGURASI SELESAI <<<
+// ============================================================================
+
 function padZero(num) { // Menambahkan angka 0 di depan angka satuan (contoh: 5 -> "05")
   return String(num).padStart(2, "0"); // Format 2 digit dengan padding nol
 }
@@ -281,6 +293,24 @@ function renderJumat(rows) { // Merender jadwal Sholat Jum'at terdekat dari tang
   `; // Render detail petugas Jum'at ke kartu
 }
 
+// ============================================================================
+// >>> [FITUR SALDO KAS - ROTASI KE saldo.html] FUNGSI MULAI <<<
+// Menjadwalkan dan menjalankan perpindahan otomatis ke saldo.html
+// ============================================================================
+function goToSaldoPage() { // Mengalihkan halaman browser ke saldo.html dengan cache-buster
+  const sep = SALDO_PAGE_URL.includes("?") ? "&" : "?"; // Tentukan pemisah parameter query
+  window.location.href = `${SALDO_PAGE_URL}${sep}v=${Date.now()}`; // Pindah ke saldo.html agar data CSV terbaru ikut terambil
+}
+
+function scheduleSaldoRotation() { // Menjadwalkan pindah ke saldo.html setelah slide Jum'at tampil penuh
+  if (!SALDO_ROTATE_AFTER_JUMAT) return; // Lewati jika rotasi ke saldo dinonaktifkan
+  if (saldoRedirectTimer) clearTimeout(saldoRedirectTimer); // Bersihkan timer lama jika ada
+  saldoRedirectTimer = setTimeout(goToSaldoPage, SALDO_ROTATE_DELAY_MS); // Jadwalkan perpindahan ke saldo.html
+}
+// ============================================================================
+// >>> [FITUR SALDO KAS - ROTASI KE saldo.html] FUNGSI SELESAI <<<
+// ============================================================================
+
 function switchSlide() { // Mengganti slide aktif secara bergantian antara Rawatib dan Sholat Jum'at
   activeSlideIndex = (activeSlideIndex + 1) % slides.length; // Pindah ke slide berikutnya lalu kembali ke awal
 
@@ -292,6 +322,11 @@ function switchSlide() { // Mengganti slide aktif secara bergantian antara Rawat
   const currentSlide = slides[activeSlideIndex]; // Slide yang sedang aktif
   if (elSlideInfo && currentSlide) { // Perbarui keterangan mode slide di footer
     elSlideInfo.textContent = `Mode Otomatis: ${currentSlide.label} (berganti tiap ${INTERVAL_SLIDE_MS / 1000} detik)`; // Info slide & durasi
+  }
+
+  // >>> [FITUR SALDO KAS - ROTASI KE saldo.html] TRIGGER SAAT MASUK SLIDE JUM'AT <<<
+  if (activeSlideIndex === 1) { // Indeks 1 = Sholat Jum'at Terdekat (setelah Rawatib tampil dulu)
+    scheduleSaldoRotation(); // Jadwalkan pindah ke saldo.html setelah 15 detik di slide Jum'at
   }
 }
 
