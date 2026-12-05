@@ -48,12 +48,27 @@ function padZero(num) { // Menambahkan angka 0 di depan angka satuan (contoh: 5 
   return String(num).padStart(2, "0"); // Format 2 digit dengan padding nol
 }
 
-function getTodayISO() { // Mengambil tanggal lokal hari ini dalam format YYYY-MM-DD
-  const now = new Date(); // Waktu lokal perangkat
-  const year = now.getFullYear(); // Tahun 4 digit
-  const month = padZero(now.getMonth() + 1); // Bulan 01-12
-  const day = padZero(now.getDate()); // Tanggal 01-31
+function getTodayISO(dateObj = new Date()) { // Mengambil tanggal lokal dalam format YYYY-MM-DD
+  const year = dateObj.getFullYear(); // Tahun 4 digit
+  const month = padZero(dateObj.getMonth() + 1); // Bulan 01-12
+  const day = padZero(dateObj.getDate()); // Tanggal 01-31
   return `${year}-${month}-${day}`; // Hasil YYYY-MM-DD
+}
+
+function getEffectiveRawatibISO(now = new Date()) { // Menentukan tanggal jadwal Rawatib: pindah ke besok saat waktu Isya sudah masuk
+  const nowMinutes = now.getHours() * 60 + now.getMinutes(); // Total menit berjalan hari ini
+  const isyaMinutes = PRAYER_META.ISYA ? PRAYER_META.ISYA.minutes : 19 * 60 + 8; // Batas menit masuk waktu Isya
+  const isAfterIsya = nowMinutes >= isyaMinutes; // Cek apakah sudah masuk waktu Isya atau lebih malam
+
+  const targetDate = new Date(now); // Salinan objek tanggal saat ini
+  if (isAfterIsya) { // Jika waktu Isya sudah masuk, geser ke hari berikutnya
+    targetDate.setDate(targetDate.getDate() + 1); // Tambah 1 hari
+  }
+
+  return {
+    iso: getTodayISO(targetDate), // Tanggal target format YYYY-MM-DD
+    isAfterIsya, // Penanda apakah pergeseran terjadi karena sudah masuk Isya
+  };
 }
 
 function applyPrayerTimeFromCSV(prayerKey, timeStr) { // Memperbarui minutes dan jamEstimasi di PRAYER_META dari string "HH:MM"
@@ -87,7 +102,7 @@ function syncPrayerMetaWithRows(timeRows) { // Mencocokkan baris tanggal hari in
 }
 
 function getPrayerStatusInfo(prayerName, nowMinutes, isToday) { // Mengembalikan teks status & kelas warna badge
-  if (!isToday) { // Jika tanggal yang tampil bukan tepat hari ini
+  if (!isToday) { // Jika tanggal yang tampil bukan tepat hari ini (atau sudah bergeser ke hari berikutnya)
     return { text: "Terjadwal", cssClass: "status-upcoming" }; // Gunakan warna hijau standar
   }
 
@@ -122,8 +137,8 @@ function updateClock() { // Memperbarui jam, tanggal, dan status waktu sholat se
   if (elJam) elJam.textContent = jamStr; // Tampilkan jam ke header
   if (elTanggal) elTanggal.textContent = tglStr; // Tampilkan tanggal ke header
 
-  if (cachedRawatibRows.length > 0 && now.getSeconds() === 0) { // Segarkan status kartu Rawatib tiap ganti menit
-    renderRawatib(cachedRawatibRows); // Render ulang dengan acuan menit terbaru
+  if (cachedRawatibRows.length > 0 && now.getSeconds() === 0) { // Segarkan status & pergantian jadwal Isya tiap ganti menit
+    renderRawatib(cachedRawatibRows); // Render ulang dengan acuan waktu terbaru
   }
 }
 
@@ -196,19 +211,26 @@ function renderRawatib(rows) { // Merender 5 kartu waktu sholat Rawatib dengan p
     return; // Hentikan eksekusi
   }
 
-  const todayISO = getTodayISO(); // Tanggal hari ini (YYYY-MM-DD)
-  let targetRow = rows.find((r) => r.tanggal === todayISO); // Cari baris tepat hari ini
-  let isToday = true; // Tandai jadwal hari ini
+  const now = new Date(); // Waktu lokal saat ini
+  const todayISO = getTodayISO(now); // Tanggal kalender hari ini (YYYY-MM-DD)
+  const effective = getEffectiveRawatibISO(now); // Tanggal jadwal efektif (bergeser ke besok sejak masuk Isya)
+  const targetISO = effective.iso; // Tanggal target pencarian di CSV
 
-  if (!targetRow) { // Jika tanggal hari ini tidak ditemukan pada CSV
-    targetRow = rows.find((r) => r.tanggal >= todayISO) || rows[0]; // Ambil jadwal terdekat atau baris pertama
-    isToday = false; // Tandai bukan tanggal hari ini
+  let targetRow = rows.find((r) => String(r.tanggal || "").trim() === targetISO); // Cari baris sesuai tanggal efektif
+  let isExactToday = !effective.isAfterIsya && Boolean(targetRow); // Hitung status jam sholat berjalan hanya jika masih hari ini sebelum Isya
+
+  if (!targetRow) { // Jika tanggal target tidak ditemukan pada CSV
+    targetRow = rows.find((r) => String(r.tanggal || "").trim() >= targetISO) || rows[0]; // Ambil jadwal terdekat atau baris pertama
+    isExactToday = String(targetRow.tanggal || "").trim() === todayISO && !effective.isAfterIsya; // Cek ulang apakah tepat hari ini
   }
 
   const labelTgl = targetRow.hari || targetRow.tanggal; // Label hari/tanggal
-  elRawatibBadge.textContent = isToday ? `Hari Ini • ${labelTgl}` : `Jadwal: ${labelTgl}`; // Set teks badge
+  if (effective.isAfterIsya && String(targetRow.tanggal || "").trim() !== todayISO) { // Jika sudah masuk Isya dan tampil jadwal hari berikutnya
+    elRawatibBadge.textContent = `Jadwal Berikutnya (Masuk Isya) • ${labelTgl}`; // Informasi jelas bahwa jadwal sudah berganti ke hari berikutnya
+  } else {
+    elRawatibBadge.textContent = isExactToday ? `Hari Ini • ${labelTgl}` : `Jadwal: ${labelTgl}`; // Set teks badge normal
+  }
 
-  const now = new Date(); // Waktu lokal saat ini
   const nowMinutes = now.getHours() * 60 + now.getMinutes(); // Total menit sejak tengah malam
 
   const daftarWaktu = [ // Daftar 5 waktu sholat sesuai nama kolom CSV
@@ -222,7 +244,7 @@ function renderRawatib(rows) { // Merender 5 kartu waktu sholat Rawatib dengan p
   elRawatibGrid.innerHTML = daftarWaktu // Bangun HTML 5 kartu yang terisi seimbang dari atas ke bawah
     .map((w) => { // Proses tiap slot waktu sholat
       const meta = PRAYER_META[w.nama] || { jamEstimasi: "-", info: "Sholat Berjamaah" }; // Metadata waktu sholat
-      const status = getPrayerStatusInfo(w.nama, nowMinutes, isToday); // Info teks dan kelas warna badge
+      const status = getPrayerStatusInfo(w.nama, nowMinutes, isExactToday); // Info teks dan kelas warna badge
       const isPassedCard = status.cssClass === "status-passed"; // Penanda apakah waktu sholat sudah berlalu
 
       return `
