@@ -227,9 +227,9 @@ function renderRawatib(rows) { // Merender 5 kartu waktu sholat Rawatib dengan p
 
   const labelTgl = targetRow.hari || targetRow.tanggal; // Label hari/tanggal
   if (effective.isAfterIsya && String(targetRow.tanggal || "").trim() !== todayISO) { // Jika sudah masuk Isya dan tampil jadwal hari berikutnya
-    elRawatibBadge.textContent = `Jadwal Berikutnya (Masuk Isya) • ${labelTgl}`; // Informasi jelas bahwa jadwal sudah berganti ke hari berikutnya
+    elRawatibBadge.textContent = `Jadwal Petugas Rawatib  • ${labelTgl}`; // Informasi jelas bahwa jadwal sudah berganti ke hari berikutnya
   } else {
-    elRawatibBadge.textContent = isExactToday ? `Hari Ini • ${labelTgl}` : `Jadwal: ${labelTgl}`; // Set teks badge normal
+    elRawatibBadge.textContent = isExactToday ? `Hari : • ${labelTgl}` : `Jadwal: ${labelTgl}`; // Set teks badge normal
   }
 
   const nowMinutes = now.getHours() * 60 + now.getMinutes(); // Total menit sejak tengah malam
